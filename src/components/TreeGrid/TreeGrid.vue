@@ -57,7 +57,8 @@ const columnDefs = ref<ColDef[]>([
   {
     headerName: '№ п/п',
     valueGetter: (params) => {
-      return params.node ? params.node.rowIndex! + 1 : ''
+      const rowIndex = params.node?.rowIndex
+      return typeof rowIndex === 'number' ? rowIndex + 1 : ''
     },
     width: 100,
     pinned: 'left',
